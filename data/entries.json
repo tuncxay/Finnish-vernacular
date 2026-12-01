@@ -1,16 +1,275 @@
 [
-  {"id":"aatella","headword":"aatella","standard":"ajatella","register":"arkikieli","explanation_fi":"ajatella, pohtia, harkita","examples":["Mun täytyy aatella sitä talon ostamista vielä.","Mitä sä aattelet, olisko parempi ajaa Tampereen kautta?"],"translation_en":"think","translation_tr":"düşünmek, taşınmak"},
-  {"id":"ainaskin","headword":"ainaskin","standard":"ainakin","register":"arkikieli","explanation_fi":"ainakin, joka tapauksessa, vähintään","examples":["Mä ainaskin lähen mukaan.","Niinalla on ainaskin kymmenet farkut."],"translation_en":"at any rate; at least","translation_tr":"en azından, her hâlükârda"},
-  {"id":"auki","headword":"auki","standard":"rahaton; velkaa","register":"arkikieli","explanation_fi":"rahaton, varaton; velkaa jollekin","examples":["Palkka tulee vasta viikon päästä, ja mä oon ihan auki.","Voisitko sä nyt maksaa sen kympin, minkä sä oot auki mulle?"],"translation_en":"without money; owe money","translation_tr":"meteliksiz, parasız; borçlu"},
-  {"id":"bisse","headword":"bisse, bise","standard":"olut","register":"slg.","explanation_fi":"olut","examples":["Mä voisin ottaa yhen bissen.","Sikspäkissä on kuus bisee. Lähetään bisselle!"],"translation_en":"beer","translation_tr":"bira"},
-  {"id":"digata","headword":"digata","standard":"pitää, tykätä","register":"slg.","explanation_fi":"pitää jostakin, tykätä, välittää","examples":["Mä en diggaa hiphoppia yhtään.","Pennut diggaa pelata tietokoneella vaikka koko yön."],"translation_en":"to like","translation_tr":"sevmek, hoşlanmak"},
-  {"id":"duuni","headword":"duuni","standard":"työ, työpaikka","register":"arkikieli","explanation_fi":"työ, työpaikka; työ, homma, tehtävä","examples":["Mis sä oot duunissa? Pitäs saada joku duuni kesäks.","Toi mattojen pesu on kauhee duuni."],"translation_en":"job","translation_tr":"iş, meslek, iş yeri"},
-  {"id":"dosa","headword":"dösä","standard":"bussi, linja-auto","register":"slg.","explanation_fi":"bussi","examples":["Vika dösä lähtee kakskolme nelkytviis.","Me ootettiin dösää melkein tunti."],"translation_en":"bus","translation_tr":"otobüs"},
-  {"id":"ei-ku","headword":"ei ku","standard":"ei kun; ei, vaan...","register":"arkikieli","explanation_fi":"korjausta tai tarkennusta ilmaisemassa: ei, vaan...","examples":["Me tullaan tiistaina, ei ku siis keskiviikkona.","Onks tää suolaa? – Ei ku sokeria."],"translation_en":"no, I mean...","translation_tr":"yok, yani..., hayır demek istediğim..."},
-  {"id":"faija","headword":"faija","standard":"isä","register":"slg.","explanation_fi":"isä","examples":["Niinan faija on rikas.","Mulla oli faijan kanssa kauhee riita."],"translation_en":"father, dad","translation_tr":"baba"},
-  {"id":"fiilis","headword":"fiilis","standard":"tunnelma, mieliala","register":"slg.","explanation_fi":"tunnelma, mieliala, meininki","examples":["Mulla on vähän huono fiilis.","Oliks siellä bileissä yhtään fiilistä?"],"translation_en":"feeling","translation_tr":"his, ruh hâli, atmosfer"},
-  {"id":"hiffata","headword":"hiffata","standard":"huomata, älytä, ymmärtää","register":"slg.","explanation_fi":"huomata, älytä, ymmärtää","examples":["Mä en meinannu hiffata millään, miten sen oven saa auki.","Hiffaatsä, mitä mä tarkotan?"],"translation_en":"understand","translation_tr":"çakmak, kavramak, anlamak"},
-  {"id":"hima","headword":"hima","standard":"koti","register":"slg.","explanation_fi":"koti","examples":["Niinall on tosi hieno hima.","Mä istuin koko illan himassa ja pelasin. Pitäs vissiin mennä himaan."],"translation_en":"home","translation_tr":"ev"},
-  {"id":"idis","headword":"idis","standard":"idea, ajatus","register":"slg.","explanation_fi":"idea, aate, ajatus, oivallus, päähänpisto","examples":["Oli tosi hyvä idis ottaa kalavehkeet mukaan.","Oiskohan siinä idistä lähtee illalla vähän bailaileen?"],"translation_en":"idea","translation_tr":"fikir"},
-  {"id":"iisi","headword":"iisi","standard":"helppo, rauhallinen","register":"arkikieli","explanation_fi":"helppo, yksinkertainen, kevyt; rauhallinen, rento","examples":["Oli ihan iisi juttu koko tentti.","Ota nyt vaan iisisti."],"translation_en":"easy","translation_tr":"kolay, rahat, sakin"}
+  {
+    "id": "aatella",
+    "headword": "aatella",
+    "standard": "ajatella",
+    "register": "arkikieli",
+    "explanation_fi": "ajatella, pohtia, harkita",
+    "examples": [
+      "Mun täytyy aatella sitä talon ostamista vielä.",
+      "Mitä sä aattelet, olisko parempi ajaa Tampereen kautta?"
+    ],
+    "translation_en": "think",
+    "translation_tr": "düşünmek, taşınmak"
+  },
+  {
+    "id": "ainaskin",
+    "headword": "ainaskin",
+    "standard": "ainakin",
+    "register": "arkikieli",
+    "explanation_fi": "ainakin, joka tapauksessa, vähintään",
+    "examples": [
+      "Mä ainaskin lähen mukaan.",
+      "Niinalla on ainaskin kymmenet farkut."
+    ],
+    "translation_en": "at any rate; at least",
+    "translation_tr": "en azından, her hâlükârda"
+  },
+  {
+    "id": "auki",
+    "headword": "auki",
+    "standard": "rahaton; velkaa",
+    "register": "arkikieli",
+    "explanation_fi": "rahaton, varaton; velkaa jollekin",
+    "examples": [
+      "Palkka tulee vasta viikon päästä, ja mä oon ihan auki.",
+      "Voisitko sä nyt maksaa sen kympin, minkä sä oot auki mulle?"
+    ],
+    "translation_en": "without money; owe money",
+    "translation_tr": "meteliksiz, parasız; borçlu"
+  },
+  {
+    "id": "bisse",
+    "headword": "bisse, bise",
+    "standard": "olut",
+    "register": "slg.",
+    "explanation_fi": "olut",
+    "examples": [
+      "Mä voisin ottaa yhen bissen.",
+      "Sikspäkissä on kuus bisee. Lähetään bisselle!"
+    ],
+    "translation_en": "beer",
+    "translation_tr": "bira"
+  },
+  {
+    "id": "digata",
+    "headword": "digata",
+    "standard": "pitää, tykätä",
+    "register": "slg.",
+    "explanation_fi": "pitää jostakin, tykätä, välittää",
+    "examples": [
+      "Mä en diggaa hiphoppia yhtään.",
+      "Pennut diggaa pelata tietokoneella vaikka koko yön."
+    ],
+    "translation_en": "to like",
+    "translation_tr": "sevmek, hoşlanmak"
+  },
+  {
+    "id": "duuni",
+    "headword": "duuni",
+    "standard": "työ, työpaikka",
+    "register": "arkikieli",
+    "explanation_fi": "työ, työpaikka; työ, homma, tehtävä",
+    "examples": [
+      "Mis sä oot duunissa? Pitäs saada joku duuni kesäks.",
+      "Toi mattojen pesu on kauhee duuni."
+    ],
+    "translation_en": "job",
+    "translation_tr": "iş, meslek, iş yeri"
+  },
+  {
+    "id": "dosa",
+    "headword": "dösä",
+    "standard": "bussi, linja-auto",
+    "register": "slg.",
+    "explanation_fi": "bussi",
+    "examples": [
+      "Vika dösä lähtee kakskolme nelkytviis.",
+      "Me ootettiin dösää melkein tunti."
+    ],
+    "translation_en": "bus",
+    "translation_tr": "otobüs"
+  },
+  {
+    "id": "ei-ku",
+    "headword": "ei ku",
+    "standard": "ei kun; ei, vaan...",
+    "register": "arkikieli",
+    "explanation_fi": "korjausta tai tarkennusta ilmaisemassa: ei, vaan...",
+    "examples": [
+      "Me tullaan tiistaina, ei ku siis keskiviikkona.",
+      "Onks tää suolaa? – Ei ku sokeria."
+    ],
+    "translation_en": "no, I mean...",
+    "translation_tr": "yok, yani..., hayır demek istediğim..."
+  },
+  {
+    "id": "faija",
+    "headword": "faija",
+    "standard": "isä",
+    "register": "slg.",
+    "explanation_fi": "isä",
+    "examples": [
+      "Niinan faija on rikas.",
+      "Mulla oli faijan kanssa kauhee riita."
+    ],
+    "translation_en": "father, dad",
+    "translation_tr": "baba"
+  },
+  {
+    "id": "fiilis",
+    "headword": "fiilis",
+    "standard": "tunnelma, mieliala",
+    "register": "slg.",
+    "explanation_fi": "tunnelma, mieliala, meininki",
+    "examples": [
+      "Mulla on vähän huono fiilis.",
+      "Oliks siellä bileissä yhtään fiilistä?"
+    ],
+    "translation_en": "feeling",
+    "translation_tr": "his, ruh hâli, atmosfer"
+  },
+  {
+    "id": "hiffata",
+    "headword": "hiffata",
+    "standard": "huomata, älytä, ymmärtää",
+    "register": "slg.",
+    "explanation_fi": "huomata, älytä, ymmärtää",
+    "examples": [
+      "Mä en meinannu hiffata millään, miten sen oven saa auki.",
+      "Hiffaatsä, mitä mä tarkotan?"
+    ],
+    "translation_en": "understand",
+    "translation_tr": "çakmak, kavramak, anlamak"
+  },
+  {
+    "id": "hima",
+    "headword": "hima",
+    "standard": "koti",
+    "register": "slg.",
+    "explanation_fi": "koti",
+    "examples": [
+      "Niinall on tosi hieno hima.",
+      "Mä istuin koko illan himassa ja pelasin. Pitäs vissiin mennä himaan."
+    ],
+    "translation_en": "home",
+    "translation_tr": "ev"
+  },
+  {
+    "id": "idis",
+    "headword": "idis",
+    "standard": "idea, ajatus",
+    "register": "slg.",
+    "explanation_fi": "idea, aate, ajatus, oivallus, päähänpisto",
+    "examples": [
+      "Oli tosi hyvä idis ottaa kalavehkeet mukaan.",
+      "Oiskohan siinä idistä lähtee illalla vähän bailaileen?"
+    ],
+    "translation_en": "idea",
+    "translation_tr": "fikir"
+  },
+  {
+    "id": "iisi",
+    "headword": "iisi",
+    "standard": "helppo, rauhallinen",
+    "register": "arkikieli",
+    "explanation_fi": "helppo, yksinkertainen, kevyt; rauhallinen, rento",
+    "examples": [
+      "Oli ihan iisi juttu koko tentti.",
+      "Ota nyt vaan iisisti."
+    ],
+    "translation_en": "easy",
+    "translation_tr": "kolay, rahat, sakin"
+  },
+  {
+    "id": "kamppa",
+    "headword": "kämppä",
+    "standard": "asunto",
+    "register": "arkikieli",
+    "explanation_fi": "asunto, huoneisto",
+    "examples": [
+      "Me ostettiin kolmio Kalliosta, ihan kiva kämppä.",
+      "Tuutko meille kämpille illalla?"
+    ],
+    "translation_en": "apartment, flat",
+    "translation_tr": "daire, ev"
+  },
+  {
+    "id": "leffa",
+    "headword": "leffa",
+    "standard": "elokuva",
+    "register": "arkikieli",
+    "explanation_fi": "elokuva, elokuvateatteri",
+    "examples": [
+      "Lähetäänkö kattoon joku hyvä leffa?",
+      "Se uus kotimainen leffa oli tosi hyvä."
+    ],
+    "translation_en": "movie, cinema",
+    "translation_tr": "film, sinema"
+  },
+  {
+    "id": "mesta",
+    "headword": "mesta",
+    "standard": "paikka",
+    "register": "slg.",
+    "explanation_fi": "paikka, seutu, tila",
+    "examples": [
+      "Tää on tosi viihtyisä mesta.",
+      "Missä mestassa ne bileet on?"
+    ],
+    "translation_en": "place, spot",
+    "translation_tr": "yer, mekân"
+  },
+  {
+    "id": "ottaa-paahan",
+    "headword": "ottaa päähän",
+    "standard": "harmittaa, ärsyttää",
+    "register": "arkikieli",
+    "explanation_fi": "harmittaa, suututtaa, ärsyttää",
+    "examples": [
+      "Mua ottaa ihan sikana päähän tää sade.",
+      "Älä anna sen ottaa päähän."
+    ],
+    "translation_en": "annoy, piss off",
+    "translation_tr": "sinir etmek, canını sıkmak"
+  },
+  {
+    "id": "parjata",
+    "headword": "pärjätä",
+    "standard": "selviytyä, menestyä",
+    "register": "arkikieli",
+    "explanation_fi": "selviytyä, tulla toimeen, onnistua",
+    "examples": [
+      "Kyllä sä siellä kokeessa hyvin pärjäät!",
+      "Miten sä oot pärjänny uudessa duunissa?"
+    ],
+    "translation_en": "manage, do well",
+    "translation_tr": "başarmak, idare etmek, üstesinden gelmek"
+  },
+  {
+    "id": "tsekata",
+    "headword": "tsekata",
+    "standard": "tarkistaa, katsoa",
+    "register": "slg.",
+    "explanation_fi": "tarkistaa, katsoa, tutkia",
+    "examples": [
+      "Voitko sä tsekata, tuliko se viesti perille?",
+      "Käydään tsekkaamassa se uus kahvila."
+    ],
+    "translation_en": "check out",
+    "translation_tr": "kontrol etmek, bir bakmak"
+  },
+  {
+    "id": "vissiin",
+    "headword": "vissiin",
+    "standard": "luultavasti, varmaan",
+    "register": "arkikieli",
+    "explanation_fi": "luultavasti, kai, varmaan",
+    "examples": [
+      "Se on vissiin jo lähteny kotiin.",
+      "Huomenna sataa vissiin lunta."
+    ],
+    "translation_en": "probably, I guess",
+    "translation_tr": "galiba, herhalde, muhtemelen"
+  }
 ]
