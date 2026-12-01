@@ -31,7 +31,8 @@ function getFilteredEntries(state) {
 
 function render(state) {
   statsPill.textContent = `${state.learnedIds.size} / ${state.entries.length} opittu`;
-  const filtered = getFilteredEntries(state);
+  const baseFiltered = getFilteredEntries(state);
+  const filtered = (state.activeLetter && state.activeLetter !== 'KAIKKI') ? baseFiltered.filter(e => (e.headword || '').trim().toUpperCase().startsWith(state.activeLetter)) : baseFiltered;
 
   if (state.mode === 'grid') {
     entriesGrid.classList.remove('hidden');
@@ -147,4 +148,35 @@ document.addEventListener('click', (e) => {
   }
 });
 
-fetch('./data/entries.json').then((r) => r.json()).then((data) => { store.state.entries = data; });
+fetch('./data/entries.json?v=3').then((r) => r.json()).then((data) => { store.state.entries = data; });
+
+
+document.addEventListener('click', (e) => {
+  const letterBtn = e.target.closest('[data-letter]');
+  if (letterBtn) {
+    store.state.cardIndex = 0;
+    store.state.cardFlipped = false;
+    store.state.activeLetter = letterBtn.dataset.letter;
+    return;
+  }
+  if (e.target.closest('#random-card-btn')) {
+    const base = getFilteredEntries(store.state);
+    const list = (store.state.activeLetter && store.state.activeLetter !== 'KAIKKI')
+      ? base.filter(x => (x.headword || '').trim().toUpperCase().startsWith(store.state.activeLetter))
+      : base;
+    if (list.length > 0) {
+      store.state.cardFlipped = false;
+      store.state.cardIndex = Math.floor(Math.random() * list.length);
+    }
+    return;
+  }
+  if (e.target.closest('#jump-card-btn')) {
+    const inp = document.getElementById('jump-card-input');
+    const val = parseInt(inp && inp.value, 10);
+    if (!isNaN(val) && val >= 1) {
+      store.state.cardFlipped = false;
+      store.state.cardIndex = val - 1;
+    }
+    return;
+  }
+});
