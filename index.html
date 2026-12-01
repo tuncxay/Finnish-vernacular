@@ -2,52 +2,74 @@
 <html lang="fi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oikeeta Suomee — Puhekieli Studio</title>
-  <link rel="stylesheet" href="styles/main.css?v=5" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Oikeeta Suomee — Puhekielen Sanakirja</title>
+  <link rel="stylesheet" href="styles/main.css?v=6" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="badge-accent">PUHEKIELI</span>
-      <h1>Oikeeta Suomee</h1>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <button id="back-btn" class="icon-btn hidden" aria-label="Takaisin">←</button>
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <h1 id="header-title">Oikeeta Suomee</h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="progress-badge" id="stats-pill">0 / 4863</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="nav-tab active" data-view="search">🔍 Sanakirja</button>
+      <button class="nav-tab" data-view="cards">🗂️ Kortit</button>
+      <button class="nav-tab" data-view="quiz">🎯 Harjoitus</button>
+      <button class="nav-tab" data-view="decks">📚 Paketit</button>
+    </nav>
+
+    <main id="view-search" class="view-section">
+      <div class="search-card">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="search-input" placeholder="Kirjoita sana (esim. dösä, kämppä)..." autocomplete="off" />
+          <button id="clear-search" class="clear-btn hidden">✕</button>
+        </div>
+        <div id="suggestions-panel" class="suggestions-panel hidden"></div>
+      </div>
+
+      <div class="filter-strip" id="filter-chips">
+        <button class="pill active" data-filter="all">Kaikki (4863)</button>
+        <button class="pill" data-filter="arkikieli">Arkikieli</button>
+        <button class="pill" data-filter="slg.">Slangi</button>
+        <button class="pill" data-filter="halv.">Halventava</button>
+        <button class="pill" data-filter="saved">★ Tallennetut</button>
+      </div>
+
+      <div id="entries-list" class="entries-list"></div>
+      <button id="load-more-btn" class="load-more-btn hidden">Näytä lisää sanoja</button>
+    </main>
+
+    <section id="view-detail" class="view-section hidden"></section>
+    <section id="view-cards" class="view-section hidden"></section>
+    <section id="view-quiz" class="view-section hidden"></section>
+    <section id="view-decks" class="view-section hidden"></section>
+  </div>
+
+  <div id="note-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <small class="muted">Muistiinpano sanalle</small>
+          <h3 id="note-modal-word">sana</h3>
+        </div>
+        <button id="note-save-btn" class="primary-sm-btn">VALMIS</button>
+      </div>
+      <textarea id="note-textarea" rows="5" placeholder="Kirjoita oma muistiinpano, esimerkkilause tai vinkki..."></textarea>
+      <button id="note-cancel-btn" class="ghost-btn">Peruuta</button>
     </div>
-    <div class="stats-pill" id="stats-pill">0 / 0 opittu</div>
-  </header>
+  </div>
 
-  <main class="bento-grid">
-    <section class="bento-card controls-card">
-      <div class="search-row">
-        <div class="search-wrapper"><input type="search" id="search-input" placeholder="Hae (esim. dösä, aatella)..." autocomplete="off" /><div id="autocomplete-list" class="autocomplete-list hidden"></div></div>
-        <button id="mode-toggle" class="btn-secondary">Korttitila</button><button id="quiz-toggle" class="btn-secondary">🎯 Sanavisa</button>
-      </div>
-      <div class="filter-chips" id="filter-chips">
-        <button class="chip active" data-filter="all">Kaikki</button>
-        <button class="chip" data-filter="arkikieli">Arkikieli</button>
-        <button class="chip" data-filter="slg.">Slangi (slg.)</button>
-        <button class="chip" data-filter="halv.">Halventava (halv.)</button>
-        <button class="chip" data-filter="vulg.">Alatyyli (vulg.)</button>
-        <button class="chip" data-filter="saved">★ Tallennetut</button>
-      </div>
-    </section>
-
-    <section class="bento-card rules-card">
-      <h2>Puhekielen pikamuutokset</h2>
-      <ul class="rule-list">
-        <li><strong>d-kato:</strong> meidän → <em>meijän</em>, lähdetään → <em>lähetään</em></li>
-        <li><strong>ts → tt / t:</strong> katsoa → <em>kattoa</em>, metsä → <em>mettä</em></li>
-        <li><strong>Vokaaliyhtymät:</strong> makea → <em>makee</em>, maitoa → <em>maitoo</em></li>
-        <li><strong>Me-passiivi:</strong> me menemme → <em>me mennään</em></li>
-      </ul>
-    </section>
-
-    <section class="bento-card content-area" id="content-area">
-      <div id="entries-grid" class="entries-grid"></div>
-      <div id="flashcard-stage" class="flashcard-stage hidden"></div>
-      <div id="quiz-stage" class="quiz-stage hidden"></div>
-    </section>
-  </main>
-
-  <script type="module" src="js/app.js?v=5"></script>
+  <script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>
