@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oikeeta Suomee — Puhekieli Studio</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-accent">PUHEKIELI</span>
+      <h1>Oikeeta Suomee</h1>
+    </div>
+    <div class="stats-pill" id="stats-pill">0 / 0 opittu</div>
+  </header>
+
+  <main class="bento-grid">
+    <section class="bento-card controls-card">
+      <div class="search-row">
+        <input type="search" id="search-input" placeholder="Hae puhekieltä, kirjakieltä tai käännöstä..." autocomplete="off" />
+        <button id="mode-toggle" class="btn-secondary">Korttitila</button>
+      </div>
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-filter="all">Kaikki</button>
+        <button class="chip" data-filter="arkikieli">Arkikieli</button>
+        <button class="chip" data-filter="slg.">Slangi (slg.)</button>
+        <button class="chip" data-filter="halv.">Halventava (halv.)</button>
+        <button class="chip" data-filter="vulg.">Alatyyli (vulg.)</button>
+        <button class="chip" data-filter="saved">★ Tallennetut</button>
+      </div>
+    </section>
+
+    <section class="bento-card rules-card">
+      <h2>Puhekielen pikamuutokset</h2>
+      <ul class="rule-list">
+        <li><strong>d-kato:</strong> meidän → <em>meijän</em>, lähdetään → <em>lähetään</em></li>
+        <li><strong>ts → tt / t:</strong> katsoa → <em>kattoa</em>, metsä → <em>mettä</em></li>
+        <li><strong>Vokaaliyhtymät:</strong> makea → <em>makee</em>, maitoa → <em>maitoo</em></li>
+        <li><strong>Me-passiivi:</strong> me menemme → <em>me mennään</em></li>
+      </ul>
+    </section>
+
+    <section class="bento-card content-area" id="content-area">
+      <div id="entries-grid" class="entries-grid"></div>
+      <div id="flashcard-stage" class="flashcard-stage hidden"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
