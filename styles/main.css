@@ -55,3 +55,28 @@ input[type="search"]:focus { border-color: var(--accent-amber); }
 .flashcard-stage { max-width: 540px; margin: 1rem auto; text-align: center; }
 .flashcard-box { background: var(--bg-elevated); border: 1px solid var(--accent-amber); border-radius: var(--radius-lg); padding: 2.25rem 1.5rem; cursor: pointer; min-height: 230px; display: flex; flex-direction: column; justify-content: center; gap: 0.85rem; }
 .flashcard-controls { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1rem; }
+
+/* Mobil Taşma (Overflow) ve Duyarlı Düğme Düzeltmeleri */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.bento-card {
+  min-width: 0;
+  word-wrap: break-word;
+}
+.search-row {
+  flex-wrap: wrap;
+}
+input[type="search"] {
+  min-width: 180px;
+}
+.flashcard-controls {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.flashcard-controls .btn-secondary {
+  flex: 1 1 42%;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.82rem;
+}
