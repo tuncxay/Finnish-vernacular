@@ -70,3 +70,43 @@ input[type="search"]:focus { border-color: var(--accent-amber); }
 .flashcard-stage { width: 100%; max-width: 540px; margin: 0.5rem auto; text-align: center; }
 .flashcard-box { background: var(--bg-elevated); border: 1px solid var(--accent-amber); border-radius: var(--radius-lg); padding: 1.75rem 1.1rem; cursor: pointer; min-height: 210px; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; overflow-wrap: break-word; }
 .flashcard-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.85rem; }
+
+
+/* === AUTOCOMPLETE, QUIZ & NOTES EXTENSIONS === */
+.search-wrapper { position: relative; flex: 1; }
+.autocomplete-list {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 50;
+  background: #181c24; border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 10px; margin-top: 4px; max-height: 280px; overflow-y: auto;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+}
+.autocomplete-item {
+  padding: 0.55rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+}
+.autocomplete-item:hover { background: rgba(245, 158, 11, 0.14); }
+.autocomplete-item strong { color: var(--accent, #f59e0b); font-size: 0.95rem; }
+.autocomplete-item span { color: var(--text-secondary, #9ca3af); font-size: 0.8rem; text-align: right; }
+
+.quiz-stage { display: flex; flex-direction: column; gap: 0.9rem; max-width: 540px; margin: 0 auto; }
+.quiz-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+.quiz-prompt-box {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 14px; padding: 1.5rem 1rem; text-align: center;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 0.55rem; }
+.quiz-option-btn {
+  width: 100%; padding: 0.85rem 1rem; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12); background: #1e232d;
+  color: #f3f4f6; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  text-align: center; transition: transform 0.1s, background 0.15s;
+}
+.quiz-option-btn:hover { background: #282f3d; }
+.quiz-option-btn.correct { background: rgba(16, 185, 129, 0.25); border-color: #10b981; color: #6ee7b7; }
+.quiz-option-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; color: #fca5a5; }
+
+.user-note-box {
+  margin-top: 0.5rem; padding: 0.45rem 0.65rem; border-radius: 8px;
+  background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b;
+  font-size: 0.82rem; color: #fcd34d;
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oikeeta Suomee — Puhekieli Studio</title>
-  <link rel="stylesheet" href="styles/main.css?v=4" />
+  <link rel="stylesheet" href="styles/main.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -18,8 +18,8 @@
   <main class="bento-grid">
     <section class="bento-card controls-card">
       <div class="search-row">
-        <input type="search" id="search-input" placeholder="Hae (esim. dösä, aatella)..." autocomplete="off" />
-        <button id="mode-toggle" class="btn-secondary">Korttitila</button>
+        <div class="search-wrapper"><input type="search" id="search-input" placeholder="Hae (esim. dösä, aatella)..." autocomplete="off" /><div id="autocomplete-list" class="autocomplete-list hidden"></div></div>
+        <button id="mode-toggle" class="btn-secondary">Korttitila</button><button id="quiz-toggle" class="btn-secondary">🎯 Sanavisa</button>
       </div>
       <div class="filter-chips" id="filter-chips">
         <button class="chip active" data-filter="all">Kaikki</button>
@@ -44,9 +44,10 @@
     <section class="bento-card content-area" id="content-area">
       <div id="entries-grid" class="entries-grid"></div>
       <div id="flashcard-stage" class="flashcard-stage hidden"></div>
+      <div id="quiz-stage" class="quiz-stage hidden"></div>
     </section>
   </main>
 
-  <script type="module" src="js/app.js?v=4"></script>
+  <script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>

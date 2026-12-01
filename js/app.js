@@ -60,7 +60,7 @@ function render(state) {
                 <span class="register-tag ${isWarn ? 'warn' : ''}">${item.register}</span>
                 <button class="btn-icon" data-speak="${encodeURIComponent(item.headword)}">🔊</button>
                 <button class="btn-icon ${isSaved ? 'saved' : ''}" data-save="${item.id}">★</button>
-                <button class="btn-icon ${isLearned ? 'saved' : ''}" data-learn="${item.id}">✓</button>
+                <button class="btn-icon ${isLearned ? 'saved' : ''}" data-learn="${item.id}">✓</button><button class="btn-icon" data-note-id="${item.id}" title="Muistiinpano">📝</button>
               </div>
             </div>
             <p class="explanation" style="margin-top:0.6rem">${item.explanation_fi}</p>
@@ -68,7 +68,7 @@ function render(state) {
               ${item.examples.map((ex) => `<div>“${ex}”</div>`).join('')}
             </div>
           </div>
-          <div class="translations">
+          ${userNotes[item.id] ? `<div class="user-note-box">📝 ${userNotes[item.id]}</div>` : ""}<div class="translations">
             <span>🇬🇧 ${item.translation_en}</span>
             <span>🇹🇷 ${item.translation_tr}</span>
           </div>
@@ -148,7 +148,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-fetch('./data/entries.json?v=3').then((r) => r.json()).then((data) => { store.state.entries = data; });
+fetch('./data/entries.json?v=5').then((r) => r.json()).then((data) => { store.state.entries = data; });
 
 
 document.addEventListener('click', (e) => {
@@ -177,6 +177,180 @@ document.addEventListener('click', (e) => {
       store.state.cardFlipped = false;
       store.state.cardIndex = val - 1;
     }
+    return;
+  }
+});
+
+
+// === AUTOCOMPLETE, NOTES & QUIZ ENGINE ===
+const NOTES_KEY = 'oikeeta_suomee_notes_v1';
+let userNotes = {};
+try { userNotes = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch (_) {}
+function saveNote(id, text) {
+  if (text && text.trim()) userNotes[id] = text.trim();
+  else delete userNotes[id];
+  localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes));
+}
+
+const quizStage = document.getElementById('quiz-stage');
+const quizToggle = document.getElementById('quiz-toggle');
+const acList = document.getElementById('autocomplete-list');
+
+let quizState = { active: false, score: 0, lives: 3, current: null, options: [], answered: false, chosen: null };
+
+function generateQuizQuestion() {
+  const pool = (store.state.entries || []).filter(e => e.headword && (e.translation_tr || e.translation_en));
+  if (pool.length < 4) return;
+  const correct = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = new Set();
+  while (distractors.size < 3) {
+    const cand = pool[Math.floor(Math.random() * pool.length)];
+    const label = cand.translation_tr || cand.translation_en;
+    if (cand.id !== correct.id && label !== (correct.translation_tr || correct.translation_en)) {
+      distractors.add(label);
+    }
+  }
+  const opts = [correct.translation_tr || correct.translation_en, ...distractors].sort(() => Math.random() - 0.5);
+  quizState.current = correct;
+  quizState.options = opts;
+  quizState.answered = false;
+  quizState.chosen = null;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  if (!quizStage) return;
+  if (!quizState.active) {
+    quizStage.classList.add('hidden');
+    return;
+  }
+  entriesGrid.classList.add('hidden');
+  flashcardStage.classList.add('hidden');
+  quizStage.classList.remove('hidden');
+
+  if (quizState.lives <= 0) {
+    quizStage.innerHTML = `
+      <div class="quiz-prompt-box">
+        <div style="font-size:1.4rem; margin-bottom:0.5rem;">Peli päättyi!</div>
+        <div style="color:var(--accent, #f59e0b); font-size:1.2rem; font-weight:700; margin-bottom:1rem;">Lopulliset pisteet: ${quizState.score}</div>
+        <button class="btn-secondary" id="quiz-restart-btn">🔄 Pelaa uudelleen</button>
+      </div>`;
+    return;
+  }
+
+  if (!quizState.current) { generateQuizQuestion(); return; }
+  const q = quizState.current;
+  const hearts = '❤️'.repeat(quizState.lives) + '🖤'.repeat(3 - quizState.lives);
+  const correctLabel = q.translation_tr || q.translation_en;
+
+  quizStage.innerHTML = `
+    <div class="quiz-header">
+      <span style="color:#10b981; font-weight:700;">Skor: ${quizState.score}</span>
+      <span>${hearts}</span>
+      <button class="btn-secondary" data-speak="${encodeURIComponent(q.headword)}" style="padding:0.25rem 0.6rem;">🔊 Kuuntele</button>
+    </div>
+    <div class="quiz-prompt-box">
+      <span class="register-tag">${q.register || 'puhekieli'}</span>
+      <div style="font-size:2rem; font-weight:800; margin:0.5rem 0;">${q.headword}</div>
+      <div style="font-size:0.85rem; color:var(--text-secondary);">kirjakieli: ${q.standard}</div>
+    </div>
+    <div class="quiz-options">
+      ${quizState.options.map((opt) => {
+        let cls = 'quiz-option-btn';
+        if (quizState.answered) {
+          if (opt === correctLabel) cls += ' correct';
+          else if (opt === quizState.chosen) cls += ' wrong';
+        }
+        return `<button class="${cls}" data-quiz-opt="${encodeURIComponent(opt)}">${opt}</button>`;
+      }).join('')}
+    </div>
+    ${quizState.answered ? `<button class="btn-secondary" id="quiz-next-btn" style="margin-top:0.4rem;">Seuraava kysymys →</button>` : ''}
+  `;
+}
+
+if (quizToggle) {
+  quizToggle.addEventListener('click', () => {
+    quizState.active = !quizState.active;
+    if (quizState.active) {
+      quizState.score = 0;
+      quizState.lives = 3;
+      quizToggle.classList.add('active');
+      generateQuizQuestion();
+    } else {
+      quizToggle.classList.remove('active');
+      quizStage.classList.add('hidden');
+      render(store.state);
+    }
+  });
+}
+
+// Autocomplete önerileri
+if (searchInput && acList) {
+  searchInput.addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    if (q.length < 1) { acList.classList.add('hidden'); return; }
+    const matches = (store.state.entries || []).filter(item =>
+      (item.headword || '').toLowerCase().startsWith(q) ||
+      (item.standard || '').toLowerCase().startsWith(q) ||
+      (item.translation_tr || '').toLowerCase().includes(q)
+    ).slice(0, 8);
+    if (!matches.length) { acList.classList.add('hidden'); return; }
+    acList.innerHTML = matches.map(m => `
+      <div class="autocomplete-item" data-ac-word="${encodeURIComponent(m.headword)}">
+        <div><strong>${m.headword}</strong> <small style="color:#9ca3af;">(${m.standard})</small></div>
+        <span>${m.translation_tr || m.translation_en}</span>
+      </div>`).join('');
+    acList.classList.remove('hidden');
+  });
+}
+
+document.addEventListener('click', (e) => {
+  const acItem = e.target.closest('[data-ac-word]');
+  if (acItem) {
+    const word = decodeURIComponent(acItem.dataset.acWord);
+    searchInput.value = word;
+    store.state.searchQuery = word;
+    store.state.cardIndex = 0;
+    acList.classList.add('hidden');
+    return;
+  }
+  if (!e.target.closest('.search-wrapper') && acList) {
+    acList.classList.add('hidden');
+  }
+
+  const noteBtn = e.target.closest('[data-note-id]');
+  if (noteBtn) {
+    e.stopPropagation();
+    const id = noteBtn.dataset.noteId;
+    const existing = userNotes[id] || '';
+    const updated = prompt('Muistiinpano sanalle / Kelime notu:', existing);
+    if (updated !== null) {
+      saveNote(id, updated);
+      render(store.state);
+    }
+    return;
+  }
+
+  const optBtn = e.target.closest('[data-quiz-opt]');
+  if (optBtn && quizState.active && !quizState.answered) {
+    const chosen = decodeURIComponent(optBtn.dataset.quizOpt);
+    const correctLabel = quizState.current.translation_tr || quizState.current.translation_en;
+    quizState.answered = true;
+    quizState.chosen = chosen;
+    if (chosen === correctLabel) quizState.score += 10;
+    else quizState.lives -= 1;
+    renderQuiz();
+    return;
+  }
+
+  if (e.target.closest('#quiz-next-btn')) {
+    generateQuizQuestion();
+    return;
+  }
+  if (e.target.closest('#quiz-restart-btn')) {
+    quizState.score = 0;
+    quizState.lives = 3;
+    generateQuizQuestion();
     return;
   }
 });
